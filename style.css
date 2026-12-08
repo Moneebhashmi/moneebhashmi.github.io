@@ -245,3 +245,9 @@ a{color:#000!important;text-decoration:none!important}.prose{font-size:12pt}}
 .rail a:nth-child(4){background:#161823;box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.3)}
 .rail a:nth-child(5){background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5)}
 .rail a:hover{color:#fff;filter:brightness(1.15)}
+
+/* ---- reviews ---- */
+.stars{display:flex;gap:6px;margin:4px 0 2px}
+.stars button{background:none;border:0;padding:2px;font-size:2rem;line-height:1;color:var(--line);cursor:pointer}
+.stars button.on{color:var(--g)}
+.rvsum{font-size:1.15rem;font-weight:700;color:var(--ink);margin:6px 0 16px}

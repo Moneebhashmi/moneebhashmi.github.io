@@ -132,6 +132,38 @@ var lk=$("[data-like]");lk.dataset.like="post:"+id;lk.classList.toggle("on",like
 boot().then(function(d){setCount("post:"+id,(d&&d.likes&&d.likes["post:"+id])||0)});
 }).catch(function(){st.textContent="Network problem. Please try again."})}
 
+/* ---------- Reviews link in menu and footer ---------- */
+(function(){var a=$('.nav ul a[href="contact.html"]');
+if(a&&a.parentNode&&a.parentNode.parentNode&&!$('.nav ul a[href="reviews.html"]')){var li=el("li"),x=el("a","","Reviews");x.href="reviews.html";li.appendChild(x);a.parentNode.parentNode.insertBefore(li,a.parentNode)}
+var pf=$(".pagefoot");if(pf&&!$('.pagefoot a[href="reviews.html"]')){var y=el("a","","Reviews");y.href="reviews.html";pf.appendChild(y)}})();
+
+/* ---------- visitor counter (shown in footer) ---------- */
+(function(){if(!API)return;var fw=$("footer .wrap");if(!fw)return;
+var p=el("p","vis");p.style.cssText="margin:0 0 10px;opacity:.9";fw.insertBefore(p,fw.lastChild);
+function showV(n){if(typeof n==="number")p.textContent="Visitors: "+n.toLocaleString()}
+if(!ss("visited")){post({action:"visit",cid:cid}).then(function(r){if(r&&r.ok){ss("visited","1");showV(r.visitors)}}).catch(function(){})}
+else boot().then(function(d){if(d)showV(d.visitors)})})();
+
+/* ---------- reviews page ---------- */
+var rvw=$("#reviews");
+if(rvw){var rl=$("#rvlist"),rs=$("#rvsum"),rf=$("#rvf"),rm=$("#rvmsg"),rating=0,stars=$$("#rvstars button");
+function rshow(t,c){rm.className="msg "+c;rm.textContent=t}
+function paint(n){stars.forEach(function(b,i){b.classList.toggle("on",i<n)})}
+stars.forEach(function(b,i){b.addEventListener("click",function(){rating=i+1;paint(rating)})});
+function star(n){var s="";for(var i=1;i<=5;i++)s+=i<=n?"\u2605":"\u2606";return s}
+function loadR(){if(!API){rs.textContent="Reviews will be available once the website backend is connected.";return}
+get({action:"reviews"}).then(function(r){rl.textContent="";
+if(!r||!r.ok||!r.reviews.length){rs.textContent="No reviews yet. Be the first to review.";return}
+rs.textContent=star(Math.round(r.average))+"  "+r.average.toFixed(1)+" out of 5  ("+r.reviews.length+" review"+(r.reviews.length>1?"s":"")+")";
+r.reviews.forEach(function(x){var d=el("div","cmi");d.appendChild(el("b","",x.name));d.appendChild(el("small","",star(x.rating)+"  "+(x.time||"")));if(x.text)d.appendChild(el("p","",x.text));rl.appendChild(d)})}).catch(function(){rs.textContent="Could not load reviews. Please try again."})}
+loadR();
+rf.onsubmit=function(e){e.preventDefault();
+if(!API){rshow("Reviews are not switched on yet. Please try again later.","er");return}
+if(!rating){rshow("Please tap the stars to give a rating.","er");return}
+var b=$("button[type=submit]",rf);b.disabled=true;
+post({action:"review",name:rf.n.value,rating:rating,text:rf.m.value,hp:rf.hp.value,cid:cid}).then(function(r){b.disabled=false;
+if(r&&r.ok){rf.reset();rating=0;paint(0);rshow("Thank you! Your review will appear after approval.","ok")}else rshow((r&&r.error)||"Could not send. Please try again.","er")}).catch(function(){b.disabled=false;rshow("Network problem. Please try again.","er")})}}
+
 /* ---------- ads + support (settings: sheet overrides config.js) ---------- */
 function applySettings(s){s=s||{};var def=S.settings||{};function v(k){return (s[k]!==undefined&&s[k]!==""?s[k]:def[k])||""}
 var on=String(v("ads_enabled")).toUpperCase()==="TRUE",cl=String(v("adsense_client")),sl=String(v("ad_slot"));
