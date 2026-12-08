@@ -234,3 +234,16 @@ body{background:#fff!important;color:#000!important}
 .hero h1,.hero .pill{color:#000!important;-webkit-text-fill-color:#000!important;background:none!important}
 section,.panel,.card{box-shadow:none!important;background:#fff!important;border:0!important}
 a{color:#000!important;text-decoration:none!important}.prose{font-size:12pt}}
+
+/* ---- mobile: show social icons in a clear coloured row ---- */
+@media(max-width:780px){
+.rail{display:flex!important;position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px;margin:26px 16px 0}
+.rail a{width:48px;height:48px;border:0;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.rail a svg{width:22px;height:22px}
+.rail a:nth-child(1){background:#ea4335}
+.rail a:nth-child(2){background:#0a66c2}
+.rail a:nth-child(3){background:#1877f2}
+.rail a:nth-child(4){background:#161823;box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.3)}
+.rail a:nth-child(5){background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5)}
+.rail a:hover{color:#fff;filter:brightness(1.15)}
+}
