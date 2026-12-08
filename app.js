@@ -156,12 +156,6 @@ boot().then(function(d){applySettings(d&&d.settings)});
 /* ---------- song links ---------- */
 $$("[data-song]").forEach(function(a){var u=(S.songs||{})[a.dataset.song];if(u&&/^https:\/\//.test(u)){a.href=u;a.style.display="";a.target="_blank";a.rel="noopener"}});
 
-/* ---------- every page opens in a new tab ---------- */
-if(!/admin/i.test(location.pathname)){
-$$("a[href]").forEach(function(a){var h=a.getAttribute("href");if(!h||h.charAt(0)==="#"||/^(mailto:|tel:|javascript:)/i.test(h)||a.hasAttribute("download")||a.target)return;a.target="_blank";a.rel="noopener"});
-D.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;var h=a.getAttribute("href");if(!h||h.charAt(0)==="#"||/^(mailto:|tel:|javascript:)/i.test(h)||a.hasAttribute("download"))return;if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();window.open(a.href,"_blank","noopener")});
-}
-
 /* ---------- download / save as PDF button on every inner page ---------- */
 (function(){var p=location.pathname.split("/").pop()||"index.html";if(/^(index\.html|admin\.html|404\.html)$/i.test(p))return;var m=$("#main");if(!m||$(".dl",m))return;
 var d=el("div","dl"),b=el("button","btn","Download / Save as PDF");b.type="button";b.title="Choose 'Save as PDF' in the print window";b.addEventListener("click",function(){window.print()});d.appendChild(b);m.insertBefore(d,m.firstChild)})();
